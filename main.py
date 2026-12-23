@@ -302,5 +302,54 @@ def nadila_buat_pesanan(menu):
             print(f"Total: Rp{keranjang.nadila_total_harga()}")
 
 
+def rista_menu_utama():
+    menu = NadilaMenuList()
+    menu.nadila_tambah_menu(104, "Kopi Susu Gula Aren", "Minuman", 15000, 10)
+    menu.nadila_tambah_menu(102, "Es Teh Tarik", "Minuman", 12000, 8)
+    menu.nadila_tambah_menu(107, "Pisang Epe Cokelat Keju", "Makanan", 18000, 5)
+    menu.nadila_tambah_menu(101, "Jalangkote (isi 3)", "Makanan", 10000, 12)
+    antrean = RistaQueue()
+    riwayat = RistaRiwayat()
+    nomor = 0
+    while True:
+        print("\n=== WARKOP WALIKOTA ===")
+        print("1. Katalog\n2. Pesanan baru\n3. Lihat antrean\n4. Proses pesanan")
+        print("5. Riwayat struk\n6. Menu urut kode\n7. Balik urutan katalog\n8. TUTUP KASIR")
+        pilih = input("Pilih: ")
+        if pilih == "1":
+            menu.nadila_tampilkan_katalog()
+        elif pilih == "2":
+            nama = input("Nama pelanggan: ")
+            keranjang = nadila_buat_pesanan(menu)
+            if keranjang is not None:
+                nomor += 1
+                total = keranjang.nadila_total_harga()
+                antrean.rista_enqueue(RistaPesananNode(nomor, nama, keranjang, total))
+                riwayat.rista_tambah_struk(RistaStrukNode(nomor, nama, keranjang, total))
+                print(f"Lunas. Pesanan #{nomor} masuk antrean.")
+        elif pilih == "3":
+            antrean.rista_tampilkan_antrean()
+        elif pilih == "4":
+            selesai = antrean.rista_dequeue()
+            if selesai is None:
+                print("Antrean kosong.")
+            else:
+                print(f"Pesanan #{selesai.nomor} selesai dimasak.")
+        elif pilih == "5":
+            riwayat.rista_navigasi()
+        elif pilih == "6":
+            rista_tampilkan_menu_urut(menu)
+        elif pilih == "7":
+            menu.nadila_reverse_list()
+            menu.nadila_tampilkan_katalog()
+        elif pilih == "8":
+            rista_tutup_kasir(riwayat)
+            break
+        else:
+            print("Pilihan tidak ada.")
+
+
+rista_menu_utama()
+
 
 
