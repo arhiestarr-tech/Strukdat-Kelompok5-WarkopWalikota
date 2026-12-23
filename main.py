@@ -89,3 +89,53 @@ class NadilaStack:
             print(f"  - {bantu.menu.nama} x{bantu.jumlah}")
             bantu = bantu.next
 
+class RistaPesananNode:
+    def __init__(self, nomor, pelanggan, items, total):
+        self.nomor = nomor
+        self.pelanggan = pelanggan
+        self.items = items      # objek NadilaStack
+        self.total = total
+        self.next = None
+        
+class RistaQueue:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.jumlah_masuk = 0
+
+    def rista_enqueue(self, pesanan):
+        self.jumlah_masuk += 1
+        if self.head is None:
+            self.head = pesanan
+            self.tail = pesanan
+        elif self.jumlah_masuk % 3 == 0:   # PRIORITAS: pesanan ke-3, 6, 9
+            pesanan.next = self.head
+            self.head = pesanan
+        else:                              # FIFO biasa
+            self.tail.next = pesanan
+            self.tail = pesanan
+
+    def rista_dequeue(self):
+        if self.head is None:
+            return None
+        keluar = self.head
+        self.head = keluar.next
+        if self.head is None:
+            self.tail = None
+        keluar.next = None
+        return keluar
+
+    def rista_peek(self):
+        return self.head
+
+    def rista_tampilkan_antrean(self):
+        if self.head is None:
+            print("Antrean kosong.")
+            return
+        print(f"Berikutnya: #{self.rista_peek().nomor}")
+        bantu = self.head
+        while bantu is not None:
+            print(f"#{bantu.nomor} {bantu.pelanggan}")
+            bantu.items.nadila_tampilkan_item()
+            bantu = bantu.next
+
