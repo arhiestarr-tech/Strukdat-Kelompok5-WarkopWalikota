@@ -40,3 +40,14 @@ class NadilaMenuList:
         while bantu is not None:
             print(f"{bantu.kode} | {bantu.nama} | {bantu.kategori} | Rp{bantu.harga} | {bantu.stok}")
             bantu = bantu.next
+
+    def nadila_reverse_list(self):
+        sebelum = None
+        sekarang = self.head
+        while sekarang is not None:
+            sesudah = sekarang.next   # simpan node berikutnya
+            sekarang.next = sebelum   # balik arah pointer
+            sebelum = sekarang
+            sekarang = sesudah
+        self.head = sebelum
+
