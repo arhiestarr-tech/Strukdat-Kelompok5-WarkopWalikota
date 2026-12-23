@@ -51,3 +51,41 @@ class NadilaMenuList:
             sekarang = sesudah
         self.head = sebelum
 
+class NadilaItemNode:
+    def __init__(self, menu, jumlah):
+        self.menu = menu
+        self.jumlah = jumlah
+        self.next = None
+
+
+class NadilaStack:
+    def __init__(self):
+        self.top = None
+
+    def nadila_push(self, menu, jumlah):
+        baru = NadilaItemNode(menu, jumlah)
+        baru.next = self.top
+        self.top = baru
+
+    def nadila_pop(self):
+        if self.top is None:
+            return None
+        keluar = self.top
+        self.top = keluar.next
+        keluar.next = None
+        return keluar
+
+    def nadila_total_harga(self):
+        total = 0
+        bantu = self.top
+        while bantu is not None:
+            total += bantu.menu.harga * bantu.jumlah
+            bantu = bantu.next
+        return total
+
+    def nadila_tampilkan_item(self):
+        bantu = self.top
+        while bantu is not None:
+            print(f"  - {bantu.menu.nama} x{bantu.jumlah}")
+            bantu = bantu.next
+
