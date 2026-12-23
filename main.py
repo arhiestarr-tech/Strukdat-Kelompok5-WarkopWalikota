@@ -185,4 +185,76 @@ class RistaRiwayat:
             else:
                 print("Tidak bisa ke arah itu.")
 
+# MODUL 4: QUICK SORT + LAPORAN (Rista) 
+class RistaSortNode:
+    def __init__(self, kunci, data):
+        self.kunci = kunci
+        self.data = data
+        self.next = None
+
+def rista_salin(head, atribut_kode):
+    # Salin ke list baru agar data asli tidak berubah urutannya
+    baru = None
+    bantu = head
+    while bantu is not None:
+        kunci = bantu.kode if atribut_kode else bantu.total
+        node = RistaSortNode(kunci, bantu)
+        node.next = baru
+        baru = node
+        bantu = bantu.next
+    return baru
+
+
+def rista_quick_sort(head, naik, sambungan=None):
+    if head is None:
+        return sambungan
+    pivot = head
+    kiri = None
+    kanan = None
+    bantu = head.next
+    while bantu is not None:          # PARTISI
+        sesudah = bantu.next
+        if naik:
+            ke_kiri = bantu.kunci < pivot.kunci
+        else:
+            ke_kiri = bantu.kunci > pivot.kunci
+        if ke_kiri:
+            bantu.next = kiri
+            kiri = bantu
+        else:
+            bantu.next = kanan
+            kanan = bantu
+        bantu = sesudah
+    pivot.next = rista_quick_sort(kanan, naik, sambungan)
+    return rista_quick_sort(kiri, naik, pivot)
+
+
+def rista_tampilkan_menu_urut(menu):
+    bantu = rista_quick_sort(rista_salin(menu.head, True), True)
+    print("\nMenu urut kode (ascending):")
+    while bantu is not None:
+        m = bantu.data
+        print(f"{m.kode} | {m.nama} | Rp{m.harga} | stok {m.stok}")
+        bantu = bantu.next
+
+
+def rista_tutup_kasir(riwayat):
+    bantu = rista_quick_sort(rista_salin(riwayat.head, False), False)
+    pendapatan = 0
+    with open("laporan_warkop_walikota.txt", "w") as file:
+        file.write("LAPORAN WARKOP WALIKOTA (Omzet Terbesar)\n")
+        while bantu is not None:
+            s = bantu.data
+            baris = f"#{s.nomor} | {s.pelanggan} | Rp{s.total}"
+            print(baris)
+            file.write(baris + "\n")
+            pendapatan += s.total
+            bantu = bantu.next
+        file.write(f"TOTAL PENDAPATAN: Rp{pendapatan}\n")
+    print(f"Total Rp{pendapatan}. Laporan tersimpan.")
+
+
+
+
+
 
