@@ -91,6 +91,7 @@ class NadilaStack:
             print(f"  - {bantu.menu.nama} x{bantu.jumlah}")
             bantu = bantu.next
 
+# MODUL 2: QUEUE DAPUR (Rista)
 class RistaPesananNode:
     def __init__(self, nomor, pelanggan, items, total):
         self.nomor = nomor
