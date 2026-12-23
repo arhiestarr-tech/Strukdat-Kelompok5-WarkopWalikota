@@ -4,6 +4,7 @@
 #          + Modul 4 (Quick Sort + File Laporan)
 # Menu utama dikerjakan bersama.
 
+# MODUL 1: SINGLY LINKED LIST MENU (Nadila)
 class NadilaMenuNode:
     def __init__(self, kode, nama, kategori, harga, stok):
         self.kode = kode
@@ -51,6 +52,7 @@ class NadilaMenuList:
             sekarang = sesudah
         self.head = sebelum
 
+# MODUL 3A: STACK UNDO (Nadila)
 class NadilaItemNode:
     def __init__(self, menu, jumlah):
         self.menu = menu
