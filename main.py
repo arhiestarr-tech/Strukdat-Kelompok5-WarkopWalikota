@@ -142,3 +142,47 @@ class RistaQueue:
             bantu.items.nadila_tampilkan_item()
             bantu = bantu.next
 
+# MODUL 3B: DOUBLY LINKED LIST STRUK (Rista)
+class RistaStrukNode:
+    def __init__(self, nomor, pelanggan, items, total):
+        self.nomor = nomor
+        self.pelanggan = pelanggan
+        self.items = items
+        self.total = total
+        self.prev = None
+        self.next = None
+
+class RistaRiwayat:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+
+    def rista_tambah_struk(self, struk):
+        if self.head is None:
+            self.head = struk
+            self.tail = struk
+        else:
+            struk.prev = self.tail
+            self.tail.next = struk
+            self.tail = struk
+
+    def rista_navigasi(self):
+        sekarang = self.tail
+        if sekarang is None:
+            print("Belum ada struk.")
+            return
+        while True:
+            print(f"\nStruk #{sekarang.nomor} - {sekarang.pelanggan}")
+            sekarang.items.nadila_tampilkan_item()
+            print(f"Total: Rp{sekarang.total}")
+            pilih = input("[p] sebelumnya, [n] berikutnya, [q] keluar: ").lower()
+            if pilih == "q":
+                return
+            elif pilih == "p" and sekarang.prev is not None:
+                sekarang = sekarang.prev
+            elif pilih == "n" and sekarang.next is not None:
+                sekarang = sekarang.next
+            else:
+                print("Tidak bisa ke arah itu.")
+
+
