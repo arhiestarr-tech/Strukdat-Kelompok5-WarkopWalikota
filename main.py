@@ -252,8 +252,54 @@ def rista_tutup_kasir(riwayat):
             bantu = bantu.next
         file.write(f"TOTAL PENDAPATAN: Rp{pendapatan}\n")
     print(f"Total Rp{pendapatan}. Laporan tersimpan.")
+    
 
+# MENU PESANAN (Nadila) + MENU UTAMA (Bersama)
+def nadila_input_angka(pesan):
+    teks = input(pesan).strip()
+    while not teks.isdecimal():
+        teks = input("Harus angka. " + pesan).strip()
+    return int(teks)
 
+def nadila_buat_pesanan(menu):
+    keranjang = NadilaStack()
+    while True:
+        menu.nadila_tampilkan_katalog()
+        print("\n[1] Tambah item  [2] Undo  [3] Bayar  [4] Batal")
+        pilih = input("Pilih: ")
+        if pilih == "1":
+            item = menu.nadila_cari_menu(nadila_input_angka("Kode menu: "))
+            if item is None:
+                print("Menu tidak ditemukan.")
+                continue
+            jumlah = nadila_input_angka("Jumlah: ")
+            if jumlah < 1 or jumlah > item.stok:
+                print("Jumlah tidak valid atau stok kurang.")
+                continue
+            item.stok -= jumlah
+            keranjang.nadila_push(item, jumlah)
+        elif pilih == "2":
+            batal = keranjang.nadila_pop()
+            if batal is None:
+                print("Tidak ada item.")
+            else:
+                batal.menu.stok += batal.jumlah
+                print(f"Undo: {batal.menu.nama} x{batal.jumlah}")
+        elif pilih == "3":
+            if keranjang.top is None:
+                print("Keranjang kosong.")
+            else:
+                return keranjang
+        elif pilih == "4":
+            batal = keranjang.nadila_pop()
+            while batal is not None:
+                batal.menu.stok += batal.jumlah
+                batal = keranjang.nadila_pop()
+            return None
+        if keranjang.top is not None:
+            print("\nKeranjang:")
+            keranjang.nadila_tampilkan_item()
+            print(f"Total: Rp{keranjang.nadila_total_harga()}")
 
 
 
